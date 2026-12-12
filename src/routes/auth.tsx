@@ -37,9 +37,9 @@ function AuthPage() {
         ? await supabase.auth.signInWithPassword({ email, password })
         : await supabase.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin } });
     setBusy(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     const { data } = await supabase.auth.getSession();
-    if (!data.session) return toast.info("Account created. Please sign in.");
+    if (!data.session) { toast.info("Account created. Please sign in."); return; }
     navigate({ to: "/dashboard", replace: true });
   }
 
